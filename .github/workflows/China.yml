@@ -15,7 +15,7 @@ jobs:
 
       - name: 从指定链接下载China
         run: |
-          curl -f -o China "http://123.56.43.183/website/China"
+          curl -f -o China "http://123.56.43.183/quantumult_x/filter/china"
           echo "下载完成，文件大小：$(du -h China)"
 
       - name: 检查dpdisk/quantumult_x仓库是否存在
@@ -37,8 +37,8 @@ jobs:
       - name: 移动文件到目标仓库根目录
         run: |
           mkdir -p target-repo/filter
-          mv China target-repo/filter/
-          echo "文件已移动到：target-repo/filter/China"
+          mv china target-repo/filter/
+          echo "文件已移动到：target-repo/filter/china"
 
       - name: 提交并推送dpdisk仓库变更
         run: |

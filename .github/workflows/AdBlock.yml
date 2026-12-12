@@ -40,8 +40,8 @@ jobs:
       - name: 移动文件到目标仓库根目录
         run: |
           mkdir -p target-repo/filter
-          mv AdBlock target-repo/filter/
-          echo "文件已移动到：target-repo/filter/AdBlock"
+          mv adblock target-repo/filter/
+          echo "文件已移动到：target-repo/filter/adblock"
 
       - name: 提交并推送dpdisk仓库变更
         run: |
