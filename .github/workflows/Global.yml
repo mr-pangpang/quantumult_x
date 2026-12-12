@@ -15,7 +15,7 @@ jobs:
 
       - name: 从指定链接下载Global
         run: |
-          curl -f -o Global "http://123.56.43.183/website/Global"
+          curl -f -o Global "http://123.56.43.183/quantumult_x/filter/global"
           echo "下载完成，文件大小：$(du -h Global)"
 
       - name: 检查dpdisk/quantumult_x仓库是否存在
@@ -37,8 +37,8 @@ jobs:
       - name: 移动文件到目标仓库根目录
         run: |
           mkdir -p target-repo/filter
-          mv Global target-repo/filter/
-          echo "文件已移动到：target-repo/filter/Global"
+          mv global target-repo/filter/
+          echo "文件已移动到：target-repo/filterglobal"
 
       - name: 提交并推送dpdisk仓库变更
         run: |
