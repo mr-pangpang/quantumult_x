@@ -1,4 +1,4 @@
-name: 国内直连
+name: adblock
 on:
   schedule:
     - cron: "0 0 * * *"
@@ -13,10 +13,13 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: 从指定链接下载China
+      - name: 用wget模拟浏览器下载adblock（解决403拦截）
         run: |
-          curl -f -o China "http://123.56.43.183/quantumult_x/filter/china"
-          echo "下载完成，文件大小：$(du -h China)"
+          wget -O adblock "https://yfamilys.com/rule/AntiAD.list" \
+          --user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36" \
+          --header="Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8" \
+          --header="Accept-Language: zh-CN,zh;q=0.8,en-US;q=0.5,en;q=0.3"
+          echo "下载完成，文件大小：$(du -h adblock)"
 
       - name: 检查dpdisk/quantumult_x仓库是否存在
         id: check_repo
@@ -37,15 +40,15 @@ jobs:
       - name: 移动文件到目标仓库根目录
         run: |
           mkdir -p target-repo/filter
-          mv china target-repo/filter/
-          echo "文件已移动到：target-repo/filter/china"
+          mv adblock target-repo/filter/
+          echo "文件已移动到：target-repo/filter/adblock"
 
       - name: 提交并推送dpdisk仓库变更
         run: |
           cd target-repo
-          git config --global user.name "GitHub Actions"
-          git config --global user.email "actions@github.com"
-          git add filter/China
+          git config --adblock user.name "GitHub Actions"
+          git config --adblock user.email "actions@github.com"
+          git add filter/adblock
           CURRENT_TIME=$(date -d "+8 hours" +'%Y-%m-%d %H:%M:%S')
           git commit -m "updatetime $CURRENT_TIME" || echo "无文件变更，无需提交"
           git push https://${{ secrets.PANGPANG }}@github.com/dpdisk/quantumult_x.git HEAD:main
