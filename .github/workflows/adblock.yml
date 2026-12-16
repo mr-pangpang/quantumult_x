@@ -46,8 +46,8 @@ jobs:
       - name: 提交并推送dpdisk仓库变更
         run: |
           cd target-repo
-          git config --adblock user.name "GitHub Actions"
-          git config --adblock user.email "actions@github.com"
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
           git add filter/adblock
           CURRENT_TIME=$(date -d "+8 hours" +'%Y-%m-%d %H:%M:%S')
           git commit -m "updatetime $CURRENT_TIME" || echo "无文件变更，无需提交"
